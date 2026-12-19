@@ -4,8 +4,8 @@ type OnTransitionListener = (v: Context) -> ()
 type Listener = OnTransitionListener
 
 type State<T=unknown> = {
-    Name: string,
-    Action: (data: T, cleanupFn: (() -> ()) -> ()) -> (),
+  Name: string,
+  Action: (data: T, cleanupFn: (() -> ()) -> ()) -> (),
 	Guard: ((data: T) -> boolean)?
 }
 
@@ -30,9 +30,9 @@ type StateManager = {
 	read OnTransition: (self: StateManager, callback: (new_state_context: Context) -> ()) -> Disconnect,
 }
 
-local StateManager = {}
+const StateManager = {}
 
-local function safeCB<T...>(...:T...) warn(`no function specified, resorted to default callback : {table.pack(...)}`) end
+const function safeCB<T...>(...:T...) warn(`no function specified, resorted to default callback : {table.pack(...)}`) end
 
 const function FireListener(listeners: { Listener }, context: Context): ()
 	for i = 1, #listeners do
