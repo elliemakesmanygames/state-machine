@@ -44,16 +44,16 @@ end
     @function Init
     @within StateManager
 	
-	@param 
     @param data -- the initial data for the state manager.
     @param state -- the initial state for the state manager.
+	@param cleanup -- cleanup function
 	@return StateManager
 ]=]
-function StateManager.Init<T>(data: T, state: State<T>): StateMachine
+function StateManager.Init<T>(data: T, state: State<T>, cleanup: (()->())?): StateMachine
 	local self = {}
 	self.runningThread = nil
 	self.context = { Data = data, CurrentState = nil, PreviousState = nil }
-	self.cleanup = nil
+	self.cleanup = cleanup
 	self.active = false
 	self.transition_ls = {}
 	
